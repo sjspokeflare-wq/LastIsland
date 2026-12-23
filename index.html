@@ -205,6 +205,44 @@ h1 em{font-style:normal;color:var(--accent)}
 #shopCoins{color:var(--accent);font:900 22px var(--disp)}
 body.cine #hud>*:not(#dlg){opacity:.25}
 @media (prefers-reduced-motion:reduce){#banner.show{animation:none;opacity:1}.fi,.toast{animation:none}}
+
+/* ---- mobile: landscape-first, Free Fire style layout ---- */
+#app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.inmenu #touch{display:none!important}
+#rot{display:none;position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--fg);flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+#rot i{display:block;width:56px;height:96px;border:4px solid var(--accent);border-radius:12px;animation:rotp 2.4s ease-in-out infinite}
+@keyframes rotp{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rot b{font:800 28px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+#rot span{color:var(--dim);font:600 14px var(--body)}
+@media (orientation:portrait){.touch #rot{display:flex}}
+@media (prefers-reduced-motion:reduce){#rot i{animation:none}}
+.touch .keys,.touch .fine{display:none}
+.touch #goFS{display:inline-block}
+#goFS{display:none}
+@media (pointer:coarse),(max-height:520px){
+  #btns,#fbtns{right:150px;bottom:14px;grid-template-columns:repeat(4,50px);gap:7px}
+  .tb{width:50px;height:50px;font-size:9.5px}
+  .stick{width:128px;height:128px}
+  #sl{left:max(24px,env(safe-area-inset-left,0px));bottom:26px}
+  #sr{right:max(24px,env(safe-area-inset-right,0px));bottom:26px}
+  #bM,#bQ{position:fixed;top:10px;width:40px;height:40px;font-size:8.5px}
+  #bM{right:calc(var(--mm) + 28px)}#bQ{right:calc(var(--mm) + 74px)}
+}
+
+@media (pointer:coarse),(max-height:520px){
+  #app #stats{transform:scale(.78);transform-origin:0 0;top:6px;left:10px}
+  #app #vitals{top:54px;left:10px;width:132px;transform:scale(.85);transform-origin:0 0}
+  #app #quest{top:6px;left:50%;transform:translateX(-50%);text-align:center;max-width:34vw;padding:4px 10px}
+  #app #qHow{display:none}
+  #app #toasts{top:116px;left:10px;right:auto;max-width:250px;transform:scale(.7);transform-origin:0 0}
+  #app #prompt{bottom:80px}#app #prog{bottom:118px}
+}
+@media (max-height:520px){
+  #start{justify-content:center;padding-top:10px;padding-bottom:10px}
+  #start h1{font-size:min(56px,15vh)!important;line-height:1}
+  #start .sub{font-size:13px;margin:4px 0}#start .tag{font-size:11px;margin:2px 0}
+  #start #evBox{display:none}#start .cta{padding:10px 16px;font-size:15px}
+}
 </style>
 
 <div id="app">
@@ -272,7 +310,7 @@ body.cine #hud>*:not(#dlg){opacity:.25}
       <button class="tb" id="bT" type="button">SPRINT</button>
       <button class="tb" id="bC" type="button">CROUCH</button>
       <button class="tb" id="bM" type="button">MAP</button>
-      <button class="tb" id="bQ" type="button">MISSIONS</button>
+      <button class="tb" id="bQ" type="button">QUEST</button>
     </div>
     <div id="fbtns">
       <button class="tb" id="fF" type="button">FIRE</button>
@@ -286,6 +324,7 @@ body.cine #hud>*:not(#dlg){opacity:.25}
   <div id="misP" class="sheet" hidden><div class="card panel"><div class="sh"><h3>Missions</h3><button class="x" id="misX" type="button">Close (J)</button></div><div class="tabs" id="misTabs"></div><div id="misList"></div></div></div>
   <div id="modal" class="sheet" hidden><div class="card panel" style="max-width:520px"><div class="sh"><h3>Station shop</h3><span><span class="lbl">Coins</span> <span id="shopCoins">0</span></span><button class="x" id="shopX" type="button">Close (E)</button></div><div id="shopList"></div><h3 style="margin:16px 0 6px;font-size:20px">Companions</h3><div id="petList"></div><h3 style="margin:16px 0 6px;font-size:20px">Contract board</h3><div id="ctList"></div><h3 style="margin:16px 0 6px;font-size:20px">Workshop</h3><p class="note" id="matLine"></p><div id="craftList"></div></div></div>
 
+  <div id="rot"><i></i><b>Rotate your phone</b><span>Last Island plays in landscape.</span></div>
   <div id="start" class="overlay">
     <div class="in">
       <h1>Last <em>Island</em></h1>
@@ -300,6 +339,7 @@ body.cine #hud>*:not(#dlg){opacity:.25}
         <button class="cta" id="goStory" type="button">Start story</button>
         <button class="cta alt" id="goNew" type="button" hidden>New story</button>
         <button class="cta alt" id="goBR" type="button">Battle royale</button>
+        <button class="cta alt" id="goFS" type="button" hidden>Fullscreen</button>
         <button class="cta alt" id="goOne" type="button" title="One life, no respawn, 1.5x rewards">One-shot BR</button>
       </div>
       <dl class="keys">
@@ -2363,7 +2403,7 @@ function tipCheck(dt){
   if(state!=='play'||!player||!player.alive)return;
   if(player.veh)return tip('jet','Flying the Talon','W/S throttle, A/D turn, Space cannon, F missile, Shift boost, E land or exit.');
   if(player.boatOn||player.heliOn||player.bikeOn)return;
-  tip('move','Getting started','Move with WASD, aim with the mouse, click to fire. Press H any time for help with your current objective.');
+  tip('move','Getting started',(touchOn()?'Left stick moves, right stick aims and fires. Round buttons: jump, reload, grenade, crouch. Tap QUEST any time for help.':'Move with WASD, aim with the mouse, click to fire. Press H any time for help with your current objective.'));
   if(stations.some(s=>Math.hypot(s.x-player.x,s.y-player.y)<s.r*1.6))tip('station','Safe stations','Stand in the cyan ring to heal and rearm. Press E at the terminal to buy gear, pets and contracts.');
   if(loot.some(l=>l.t==='w'&&Math.hypot(l.x-player.x,l.y-player.y)<120))tip('pick','Weapons','Walk over ammo and medkits to collect them. Press E next to a weapon to take it.');
   if(player.hp<40)tip('heal','Low health','Press 3 to use a medkit, 4 for a shield cell, or run to a safe station.');
@@ -4352,8 +4392,9 @@ $('menuBtn').addEventListener('click',()=>{genAdventure();resetDynamic();player=
 $('pauseBtn').addEventListener('click',()=>{if(player&&state!=='menu'){closePanels();paused=false;genAdventure();resetDynamic();player=null;showMenu()}});
 
 /* loop */
+let dprCap=matchMedia('(pointer:coarse)').matches?1.5:2,perfT=0,perfN=0,perfUp=0;const dprMax=dprCap;
 function resize(){
-  const r=$('app').getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);DPR=Math.min(2,window.devicePixelRatio||1);
+  const r=$('app').getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);DPR=Math.min(dprCap,window.devicePixelRatio||1);
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
   scale=Math.max(.5,Math.min(W/900,H/620));
   const ms=Math.max(60,mini.clientWidth||100);mini.width=Math.round(ms*DPR);mini.height=Math.round(ms*DPR);
@@ -4364,6 +4405,11 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe($('app'));
 let last=0;
 function frame(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  perfT+=dt;perfN++;
+  if(perfT>2){const f=perfN/perfT;perfT=0;perfN=0;
+    if(f<46&&dprCap>.75){dprCap=Math.max(.75,dprCap-.25);perfUp=0;resize()}
+    else if(f>=58&&dprCap<dprMax&&++perfUp>=4){dprCap=Math.min(dprMax,dprCap+.25);perfUp=0;resize()}}
+  if(state==='menu'!==inMenu){inMenu=state==='menu';$('app').classList.toggle('inmenu',inMenu)}
   try{
     update(dt);
     if(player&&state!=='menu'){
@@ -4382,7 +4428,7 @@ function frame(ts){
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }
-let frameN=0;
+let frameN=0,inMenu=false;
 loadSave();
 buildSprites();buildAircraft();loadAssets();
 resize();
@@ -4390,6 +4436,9 @@ genAdventure();
 showMenu();
 window.__LI={get S(){return{state,MODE,player,story,flags,save,drop,air,ents,pJet,islands,stations,paused,turrets,runways}},startAdventure,startBR,genAdventure,boardBoat,leaveBoat,buyContract,renderShop,get docks(){return docks},get helis(){return helis},get npcs(){return npcs},setEvent:v=>{forcedEvent=v},addMat,get reefs(){return reefs},get bikes(){return bikes},get pet(){return pet},get loot(){return loot},get pois(){return pois},openShop,get props(){return props},hitTurret,hitAircraft,spawnAces,toggleLanding,interact,say,checkStory,toast,grant,landNow,startFall,enterJet,usePoi,spawnFoe,moveEnt,onLand,setState:s=>{state=s},tp:(x,y)=>{player.x=x;player.y=y;cam.x=x;cam.y=y},setFlag:(k,v)=>{flags[k]=v}};
 requestAnimationFrame(frame);
+
+(function(){const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq)return;$('goFS').hidden=false;
+$('goFS').addEventListener('click',()=>{try{const r=rq.call(el);const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};if(r&&r.then)r.then(lock).catch(()=>{});else lock()}catch(e){}})})();
 
 })();
 </script>
