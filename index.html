@@ -2,6 +2,12 @@
 <title>Last Island</title>
 <meta name="claude:search" content="Last Island is a single-player top-down 2D open-world adventure and battle royale game. Parachute in, explore twenty islands, meet nineteen islanders, follow a four-act story, drive cars and bikes, fly a jet or helicopter, sail boats, dive for sunken chests, craft gear, keep pets and take on bosses. Dark navy interface with cyan and gold accents. All other characters are computer controlled; there is no online multiplayer.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#050b11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
@@ -214,7 +220,6 @@ body.cine #hud>*:not(#dlg){opacity:.25}
 @keyframes rotp{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #rot b{font:800 28px var(--disp);letter-spacing:.06em;text-transform:uppercase}
 #rot span{color:var(--dim);font:600 14px var(--body)}
-@media (orientation:portrait){.touch #rot{display:flex}}
 @media (prefers-reduced-motion:reduce){#rot i{animation:none}}
 .touch .keys,.touch .fine{display:none}
 .touch #goFS{display:inline-block}
@@ -243,6 +248,39 @@ body.cine #hud>*:not(#dlg){opacity:.25}
   #start .sub{font-size:13px;margin:4px 0}#start .tag{font-size:11px;margin:2px 0}
   #start #evBox{display:none}#start .cta{padding:10px 16px;font-size:15px}
 }
+
+/* ---- touch v2: minimal controls, context USE, top chips ---- */
+#fireB{display:none;position:absolute;right:max(26px,env(safe-area-inset-right,0px));bottom:22px;width:94px;height:94px;border-radius:50%;pointer-events:auto;border:2px solid rgba(255,90,70,.9);background:radial-gradient(circle at 40% 35%,rgba(255,120,90,.85),rgba(190,40,30,.78));color:#fff;font:900 15px var(--body);letter-spacing:.1em;box-shadow:0 0 0 5px rgba(255,90,70,.18)}
+#fireB:active{transform:scale(.94);filter:brightness(1.2)}
+#app.touch #fireB{display:block}
+#app.touch #btns{display:contents}
+#app.touch .tb{position:absolute;pointer-events:auto}
+#app.touch #bR,#app.touch #bW,#app.touch #bJ,#app.touch #bP,#app.touch #bT,#app.touch #bC,#app.touch #bM,#app.touch #bQ,#app.touch #fF{display:none}
+#app.touch #bN{right:calc(max(26px,env(safe-area-inset-right,0px)) + 108px);bottom:20px;width:54px;height:54px;font-size:10px}
+#app.touch #bS{right:calc(max(26px,env(safe-area-inset-right,0px)) + 98px);bottom:82px;width:54px;height:54px;font-size:10px}
+#app.touch #bH{right:calc(max(26px,env(safe-area-inset-right,0px)) + 40px);bottom:124px;width:54px;height:54px;font-size:10px}
+#app.touch #bG{display:none;right:calc(max(26px,env(safe-area-inset-right,0px)) + 176px);bottom:70px;width:66px;height:66px;font-size:12px;letter-spacing:.08em;background:rgba(255,176,46,.9);color:#1a1100;border-color:#fff;animation:usep 1.2s ease-in-out infinite}
+#app.touch #bG.on{display:block}
+@keyframes usep{50%{box-shadow:0 0 0 8px rgba(255,176,46,.25)}}
+@media (prefers-reduced-motion:reduce){#app.touch #bG{animation:none}}
+#app.touch.fly #bN,#app.touch.fly #bS,#app.touch.fly #bH,#app.touch.fly #bG{display:none}
+#app.touch #fbtns{right:calc(max(26px,env(safe-area-inset-right,0px)) + 112px);bottom:22px;grid-template-columns:repeat(4,50px)}
+#app.touch #sr{display:none}
+#app.touch #weapons{top:6px;bottom:auto;left:calc(50% + 18vw);right:auto;transform:none;pointer-events:auto;z-index:9}
+#app.touch .slot{min-width:0;padding:4px 10px 4px 9px}
+#app.touch .slot .wk{display:none}
+#app.touch .slot .wn{font-size:10px}
+#app.touch .slot .am b{font-size:20px}
+#app.touch #pauseBtn{top:auto;bottom:6px;left:50%;right:auto;transform:translateX(-50%);opacity:.55;padding:2px 14px}
+#app.touch #quest{pointer-events:auto}
+#app.touch #mmWrap{pointer-events:auto}
+#app.touch #guide{display:none;left:auto;right:0;top:0;bottom:0;width:min(320px,46vw);overflow:auto;pointer-events:auto;z-index:12;border-left:3px solid var(--cyan);border-radius:0;padding-top:12px}
+#app.touch #guide:not([hidden]){display:block}
+#guideMis{display:none;margin-top:10px;font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:none;border:1px solid var(--accent);padding:8px 12px;border-radius:4px}
+#app.touch #guideMis{display:inline-block}
+#app.touch #prompt{bottom:auto;top:60px;left:50%;transform:translateX(-50%);font-size:12px;padding:3px 10px;max-width:40vw}
+#app.touch .tb.off{display:none!important}
+#app.touch #fireB{opacity:.82}
 </style>
 
 <div id="app">
@@ -289,7 +327,7 @@ body.cine #hud>*:not(#dlg){opacity:.25}
     <div id="prompt" class="panel" hidden></div>
     <div id="prog" hidden><span id="progL"></span><i><u id="progF"></u></i></div>
   </div>
-  <div id="guide" class="panel" hidden><b class="gh">Guide</b><div id="guideTx"></div></div>
+  <div id="guide" class="panel" hidden><b class="gh">Guide</b><div id="guideTx"></div><button id="guideMis" type="button">All missions</button></div>
   <div id="down" hidden><span id="downTxt"></span></div>
   <div id="dlg" hidden>
     <div class="box panel"><canvas id="dlgPort" width="192" height="192"></canvas>
@@ -298,6 +336,7 @@ body.cine #hud>*:not(#dlg){opacity:.25}
   <div id="touch">
     <div class="tz" id="zl"></div><div class="tz" id="zr"></div>
     <div class="stick" id="sl"><b></b></div><div class="stick" id="sr"><b></b></div>
+    <button class="tb" id="fireB" type="button">FIRE</button>
     <div id="btns">
       <button class="tb" id="bR" type="button">RELOAD</button>
       <button class="tb" id="bW" type="button">SWAP</button>
@@ -324,7 +363,7 @@ body.cine #hud>*:not(#dlg){opacity:.25}
   <div id="misP" class="sheet" hidden><div class="card panel"><div class="sh"><h3>Missions</h3><button class="x" id="misX" type="button">Close (J)</button></div><div class="tabs" id="misTabs"></div><div id="misList"></div></div></div>
   <div id="modal" class="sheet" hidden><div class="card panel" style="max-width:520px"><div class="sh"><h3>Station shop</h3><span><span class="lbl">Coins</span> <span id="shopCoins">0</span></span><button class="x" id="shopX" type="button">Close (E)</button></div><div id="shopList"></div><h3 style="margin:16px 0 6px;font-size:20px">Companions</h3><div id="petList"></div><h3 style="margin:16px 0 6px;font-size:20px">Contract board</h3><div id="ctList"></div><h3 style="margin:16px 0 6px;font-size:20px">Workshop</h3><p class="note" id="matLine"></p><div id="craftList"></div></div></div>
 
-  <div id="rot"><i></i><b>Rotate your phone</b><span>Last Island plays in landscape.</span></div>
+  <div id="rot" style="display:none"><i></i><b>Rotate your phone</b><span>Last Island plays in landscape.</span></div>
   <div id="start" class="overlay">
     <div class="in">
       <h1>Last <em>Island</em></h1>
@@ -1648,9 +1687,16 @@ function playerFrame(e,dt){
     const sc=scale*zm,sx=W/2+(e.x-cam.x)*sc,sy=H/2+(e.y-cam.y)*sc;
     e.ang=Math.atan2(input.my-sy,input.mx-sx);
   }
+  if(touchOn()&&!input.aim.on){
+    let tg=null;
+    if(input.fire){let bd=520;for(const x of ents){if(x===e||!x.alive||x.heliOn||x.pet||x.friend)continue;const d=Math.hypot(x.x-e.x,x.y-e.y);if(d<bd&&los(e.x,e.y,x.x,x.y)){bd=d;tg=x}}}
+    if(tg)e.ang=Math.atan2(tg.y-e.y,tg.x-e.x);
+    else if(mm>.25)e.ang=Math.atan2(m.y,m.x);
+  }
   const w=e.weapons[e.cur];
+  if(w&&w.mag<=0&&e.reload<=0&&!e.inWater)startReload(e);
   if(w&&!e.inWater){
-    const d=WEAPONS[w.k],touchFire=input.aim.on&&Math.hypot(input.aim.x,input.aim.y)>.3;
+    const d=WEAPONS[w.k],touchFire=touchOn()&&input.fire;
     if((d.auto||touchFire)&&(input.fire||touchFire))tryFire(e);
     else if(input.firePressed)tryFire(e);
   }
@@ -2103,7 +2149,7 @@ function updateStations(dt){
     if(player.hp<player.hpMax||player.sh<50){save.stats.stationUses++;daily('stations',1);side('stations',1)}
     flags['stn'+st.id]=true;
     save.respawn={x:st.x,y:st.y,id:st.id};writeSave();
-    toast('Safe station '+st.name,'Recovering health. Press E at the terminal to shop.');
+    toast('Safe station '+st.name,'Recovering health. '+K('Press E','Tap USE')+' at the terminal to shop.');
   }
   stnT+=dt;
   player.hp=Math.min(player.hpMax,player.hp+14*dt);
@@ -2403,8 +2449,8 @@ function tipCheck(dt){
   if(state!=='play'||!player||!player.alive)return;
   if(player.veh)return tip('jet','Flying the Talon','W/S throttle, A/D turn, Space cannon, F missile, Shift boost, E land or exit.');
   if(player.boatOn||player.heliOn||player.bikeOn)return;
-  tip('move','Getting started',(touchOn()?'Left stick moves, right stick aims and fires. Round buttons: jump, reload, grenade, crouch. Tap QUEST any time for help.':'Move with WASD, aim with the mouse, click to fire. Press H any time for help with your current objective.'));
-  if(stations.some(s=>Math.hypot(s.x-player.x,s.y-player.y)<s.r*1.6))tip('station','Safe stations','Stand in the cyan ring to heal and rearm. Press E at the terminal to buy gear, pets and contracts.');
+  tip('move','Getting started',(touchOn()?'Left stick moves. FIRE shoots and auto-aims at the nearest enemy; drag the right side to aim yourself. The yellow USE button appears near things you can use. Tap the mission at the top for help.':'Move with WASD, aim with the mouse, click to fire. Press H any time for help with your current objective.'));
+  if(stations.some(s=>Math.hypot(s.x-player.x,s.y-player.y)<s.r*1.6))tip('station','Safe stations','Stand in the cyan ring to heal and rearm. '+K('Press E','Tap USE')+' at the terminal to buy gear, pets and contracts.');
   if(loot.some(l=>l.t==='w'&&Math.hypot(l.x-player.x,l.y-player.y)<120))tip('pick','Weapons','Walk over ammo and medkits to collect them. Press E next to a weapon to take it.');
   if(player.hp<40)tip('heal','Low health','Press 3 to use a medkit, 4 for a shield cell, or run to a safe station.');
   if(nearDock())tip('dock','Boats and vehicles','Press E at a dock to board a boat. Stations also have a bike, a car and a helicopter pad.');
@@ -4003,7 +4049,8 @@ function hud(){
     else{s.style.setProperty('--wc','#444');setT($('wn'+i),'Empty');setT($('wm'+i),'–');setT($('wr'+i),'')}
   }
   setT($('iH'),player.heals);setT($('iS'),player.cells);setT($('cH'),player.heals);setT($('cS'),player.cells);
-  setT($('iG'),player.nades);setT($('cG'),player.nades);$('stF').style.width=player.stam+'%';$('stF').style.opacity=player.lock?.45:1;
+  setT($('iG'),player.nades);setT($('cG'),player.nades);
+  $('bH').classList.toggle('off',player.heals<=0||player.hp>=player.hpMax);$('bS').classList.toggle('off',player.cells<=0||player.sh>=100);$('bN').classList.toggle('off',player.nades<=0);$('stF').style.width=player.stam+'%';$('stF').style.opacity=player.lock?.45:1;
   /* flight panel */
   const fh=$('fhud');fh.hidden=!(fly&&j);
   if(fly&&j){
@@ -4020,6 +4067,7 @@ function hud(){
   }
   const msg=promptText(),pr=$('prompt');
   if(msg){setT(pr,msg);pr.hidden=false}else pr.hidden=true;
+  { const g=$('bG');g.classList.toggle('on',!!msg&&touchOn());setT(g,state==='drop'?'JUMP':/dive|surface/i.test(msg||'')?'DIVE':'USE') }
   const pg=$('prog');let lab='',fr=0;
   if(player.alive&&player.reload>0&&player.weapons[player.cur]){const d=WEAPONS[player.weapons[player.cur].k];lab='Reloading';fr=1-player.reload/d.rl}
   else if(player.alive&&player.useT>0){lab=player.useK==='h'?'Healing':'Charging shield';fr=1-player.useT/(player.useK==='h'?2.4:1.8)}
@@ -4355,11 +4403,15 @@ function makeStick(zone,base,onMove){
   };
   zone.addEventListener('pointerup',end);zone.addEventListener('pointercancel',end);
 }
-makeStick($('zl'),$('sl'),(x,y)=>{input.mv.x=x;input.mv.y=y});
-makeStick($('zr'),$('sr'),(x,y,on)=>{input.aim.x=x;input.aim.y=y;input.aim.on=on;if(on)input.mouseActive=false;input.jetFire=on&&Math.hypot(x,y)>.3});
+makeStick($('zl'),$('sl'),(x,y)=>{input.mv.x=x;input.mv.y=y;if(touchOn()&&!(player&&player.veh))input.sprint=Math.hypot(x,y)>.93});
+makeStick($('zr'),$('sr'),(x,y,on)=>{input.aim.x=x;input.aim.y=y;input.aim.on=on;if(on)input.mouseActive=false;});
 const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();if(player&&state!=='menu')fn()});
 const hold=(id,key)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();input[key]=true});const up=()=>{input[key]=false};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)};
-tap('bR',()=>startReload(player));tap('bW',()=>setCur(player,1-player.cur));tap('bG',interact);
+(()=>{const b=$('fireB');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();input.fire=true;input.firePressed=true;try{b.setPointerCapture(e.pointerId)}catch(x){}});const up=()=>{input.fire=false};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)})();
+tap('bR',()=>startReload(player));tap('bW',()=>setCur(player,1-player.cur));tap('bG',()=>{if(state==='drop'||!/dive|surface/i.test(promptText()))interact();else crouchOrDive()});
+$('weapons').addEventListener('pointerdown',e=>{if(!touchOn())return;e.preventDefault();e.stopPropagation();if(player&&state==='play'&&!player.veh)setCur(player,1-player.cur)});
+$('mmWrap').addEventListener('pointerdown',e=>{if(!touchOn())return;e.preventDefault();e.stopPropagation();if(player&&state!=='menu')togglePanel('map')});
+$('guideMis').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();togglePanel('mis')});
 tap('bH',()=>startUse(player,'h'));tap('bS',()=>startUse(player,'s'));
 tap('bJ',()=>{if(state==='drop')interact();else jump(player)});tap('bN',playerNade);tap('bP',()=>punch(player));
 tap('bT',()=>{input.sprint=!input.sprint;$('bT').style.background=input.sprint?'rgba(255,176,46,.5)':''});
@@ -4434,11 +4486,30 @@ buildSprites();buildAircraft();loadAssets();
 resize();
 genAdventure();
 showMenu();
-window.__LI={get S(){return{state,MODE,player,story,flags,save,drop,air,ents,pJet,islands,stations,paused,turrets,runways}},startAdventure,startBR,genAdventure,boardBoat,leaveBoat,buyContract,renderShop,get docks(){return docks},get helis(){return helis},get npcs(){return npcs},setEvent:v=>{forcedEvent=v},addMat,get reefs(){return reefs},get bikes(){return bikes},get pet(){return pet},get loot(){return loot},get pois(){return pois},openShop,get props(){return props},hitTurret,hitAircraft,spawnAces,toggleLanding,interact,say,checkStory,toast,grant,landNow,startFall,enterJet,usePoi,spawnFoe,moveEnt,onLand,setState:s=>{state=s},tp:(x,y)=>{player.x=x;player.y=y;cam.x=x;cam.y=y},setFlag:(k,v)=>{flags[k]=v}};
+window.__LI={get S(){return{state,MODE,player,story,flags,save,drop,air,ents,pJet,islands,stations,paused,turrets,runways}},startAdventure,startBR,genAdventure,boardBoat,leaveBoat,buyContract,renderShop,get docks(){return docks},get helis(){return helis},get npcs(){return npcs},los,setEvent:v=>{forcedEvent=v},addMat,get reefs(){return reefs},get bikes(){return bikes},get pet(){return pet},get loot(){return loot},get pois(){return pois},openShop,get props(){return props},hitTurret,hitAircraft,spawnAces,toggleLanding,interact,say,checkStory,toast,grant,landNow,startFall,enterJet,usePoi,spawnFoe,moveEnt,onLand,setState:s=>{state=s},tp:(x,y)=>{player.x=x;player.y=y;cam.x=x;cam.y=y},setFlag:(k,v)=>{flags[k]=v}};
 requestAnimationFrame(frame);
 
 (function(){const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(!rq)return;$('goFS').hidden=false;
 $('goFS').addEventListener('click',()=>{try{const r=rq.call(el);const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};if(r&&r.then)r.then(lock).catch(()=>{});else lock()}catch(e){}})})();
+
+/* landscape: on first game start from a phone, go fullscreen and ask for landscape; show the rotate message once if still portrait */
+(function(){
+  let want=false,done=false,wasPaused=false;
+  const rot=$('rot'),port=()=>innerHeight>innerWidth*1.05;
+  function check(){
+    if(!touchOn()||!want||done){return}
+    if(port()){if(rot.style.display!=='flex'){rot.style.display='flex';if(state!=='menu'&&!paused){paused=true;wasPaused=true}}}
+    else{rot.style.display='none';done=true;if(wasPaused){paused=false;wasPaused=false}}
+  }
+  addEventListener('resize',check);addEventListener('orientationchange',()=>setTimeout(check,200));
+  for(const id of['goStory','goNew','goBR','goOne']){$(id).addEventListener('click',()=>{
+    if(!touchOn())return;want=true;
+    try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+      const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
+      if(rq&&!document.fullscreenElement){const r=rq.call(el);if(r&&r.then)r.then(lock).catch(()=>{});else lock()}else lock()}catch(e){}
+    setTimeout(check,400);
+  })}
+})();
 
 })();
 </script>
